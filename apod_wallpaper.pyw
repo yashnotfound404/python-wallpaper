@@ -1,5 +1,7 @@
-import config, requests
+import requests
+import setup_ui
 import os
+import sys
 import ctypes
 from screeninfo import get_monitors
 from PIL import Image
@@ -42,7 +44,6 @@ def check_resolution(local):
 
     return iw >= vw * TOLERANCE and ih >= vh * TOLERANCE
 
-
 from plyer import notification
 
 def notify(title, message):
@@ -52,19 +53,32 @@ def notify(title, message):
         timeout=5
     )
 
-
 if __name__ == "__main__":
-    print(config.NASA_DAILY_API_KEY)
-    print(config.NASA_DAILY_API_URL)
-    print(config.SAVE_PATH)
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    config_path = os.path.join(base_dir, "config.py")
+
+    if not os.path.exists(config_path):
+        try:
+            from setup_ui import launch_setup
+            launch_setup()
+        except Exception:
+            pass
+
+    if not os.path.exists(config_path):
+        print("config.py not found; aborting.")
+        sys.exit(1)
+
+    if base_dir not in sys.path:
+        sys.path.insert(0, base_dir)
+
+    import config
+
     data = get_apod_data()
-    if("media_type" in data and data["media_type"] != "image"):
+    if ("media_type" in data and data["media_type"] != "image"):
         notify("APOD", "Today's APOD is not an image.")
         exit(0)
     img = data["hdurl"]
     local = download_image(img)
-    print(local)
-
     
     def set_wallpaper(path):
         path = os.path.abspath(path)
