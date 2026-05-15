@@ -1,4 +1,4 @@
-# python-wallpaper
+# APOD-wallpaper
 
 Setup instructions for creating `config.py` from `configExample.py`.
 
