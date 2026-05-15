@@ -97,11 +97,9 @@ def launch_setup():
     frame = ttk.Frame(root, padding=12)
     frame.grid(row=0, column=0, sticky="nsew")
 
-    # API key
     ttk.Label(frame, text="NASA API Key:").grid(row=0, column=0, sticky="w")
     api_key_entry = ttk.Entry(frame, width=50)
     api_key_entry.grid(row=0, column=1, columnspan=2, pady=4)
-    # Helper text under the API key entry (clickable link)
     import webbrowser
     api_help = tk.Label(
         frame,
@@ -128,7 +126,6 @@ def launch_setup():
     tolerance_scale = ttk.Scale(frame, from_=0.7, to=1.0, orient=tk.HORIZONTAL, variable=tolerance_var)
     tolerance_scale.grid(row=3, column=1, sticky="ew", pady=6)
 
-    # Current tolerance percentage label (right of slider)
     tol_pct_label = ttk.Label(frame, text=f"{int(tolerance_var.get()*100)}%")
     tol_pct_label.grid(row=3, column=2, sticky="w", padx=(8,0))
 
@@ -139,14 +136,11 @@ def launch_setup():
             v = tolerance_var.get()
         tol_pct_label.config(text=f"{int(v*100)}%")
 
-    # Attach scale movement to update label
     tolerance_scale.config(command=_on_tolerance_change)
 
-    # Recommended text below the slider
     rec_label = ttk.Label(frame, text="Recommended Tolerance : 85%")
     rec_label.grid(row=4, column=1, columnspan=2, sticky="w", pady=(2,8))
 
-    # Buttons
     def on_test():
         key = api_key_entry.get().strip()
         if not key:
@@ -164,7 +158,6 @@ def launch_setup():
     save_btn = ttk.Button(frame, text="Save & Continue", command=lambda: on_save(root))
     save_btn.grid(row=5, column=2, pady=8)
 
-    # Layout tweaks
     for i in range(3):
         frame.grid_columnconfigure(i, weight=1)
 
