@@ -101,23 +101,36 @@ def launch_setup():
     ttk.Label(frame, text="NASA API Key:").grid(row=0, column=0, sticky="w")
     api_key_entry = ttk.Entry(frame, width=50)
     api_key_entry.grid(row=0, column=1, columnspan=2, pady=4)
+    # Helper text under the API key entry (clickable link)
+    import webbrowser
+    api_help = tk.Label(
+        frame,
+        text="Get your API key from NASA: https://api.nasa.gov/",
+        fg="gray",
+        cursor="hand2"
+    )
+    api_help.grid(row=1, column=1, columnspan=2, sticky="w")
+    def _open_nasa(event=None):
+        webbrowser.open("https://api.nasa.gov/")
+    api_help.bind("<Button-1>", _open_nasa)
 
     # Save path
-    ttk.Label(frame, text="Save path:").grid(row=1, column=0, sticky="w")
+    ttk.Label(frame, text="Save path:").grid(row=2, column=0, sticky="w")
     save_path_entry = ttk.Entry(frame, width=42)
-    save_path_entry.grid(row=1, column=1, pady=4, sticky="w")
+    save_path_entry.grid(row=2, column=1, pady=4, sticky="w")
     browse_btn = ttk.Button(frame, text="Browse...", command=open_folder_picker)
-    browse_btn.grid(row=1, column=2, padx=6)
+    browse_btn.grid(row=2, column=2, padx=6)
 
     # Tolerance
-    ttk.Label(frame, text="Tolerance:").grid(row=2, column=0, sticky="w")
+
+    ttk.Label(frame, text="Tolerance:").grid(row=3, column=0, sticky="w")
     tolerance_var = tk.DoubleVar(value=0.9)
     tolerance_scale = ttk.Scale(frame, from_=0.7, to=1.0, orient=tk.HORIZONTAL, variable=tolerance_var)
-    tolerance_scale.grid(row=2, column=1, sticky="ew", pady=6)
+    tolerance_scale.grid(row=3, column=1, sticky="ew", pady=6)
 
     # Current tolerance percentage label (right of slider)
     tol_pct_label = ttk.Label(frame, text=f"{int(tolerance_var.get()*100)}%")
-    tol_pct_label.grid(row=2, column=2, sticky="w", padx=(8,0))
+    tol_pct_label.grid(row=3, column=2, sticky="w", padx=(8,0))
 
     def _on_tolerance_change(val):
         try:
@@ -131,7 +144,7 @@ def launch_setup():
 
     # Recommended text below the slider
     rec_label = ttk.Label(frame, text="Recommended Tolerance : 85%")
-    rec_label.grid(row=3, column=1, columnspan=2, sticky="w", pady=(2,8))
+    rec_label.grid(row=4, column=1, columnspan=2, sticky="w", pady=(2,8))
 
     # Buttons
     def on_test():
@@ -146,10 +159,10 @@ def launch_setup():
             messagebox.showerror("API key failed", f"Validation failed: {err}")
 
     test_btn = ttk.Button(frame, text="Test API Key", command=on_test)
-    test_btn.grid(row=4, column=0, pady=8)
+    test_btn.grid(row=5, column=0, pady=8)
 
     save_btn = ttk.Button(frame, text="Save & Continue", command=lambda: on_save(root))
-    save_btn.grid(row=4, column=2, pady=8)
+    save_btn.grid(row=5, column=2, pady=8)
 
     # Layout tweaks
     for i in range(3):

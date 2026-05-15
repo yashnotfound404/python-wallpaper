@@ -18,8 +18,8 @@ Configure the script via `config.py` (created from the example) and run it manua
 ## 3. Configuration
 
 ### 3.1 Setup (first-run)
-
 - If `config.py` is missing, running the script will launch a small setup wizard to create it.
+- Get your API key from https://api.nasa.gov/
 - Fields included:
 	- **NASA API Key**: paste your API key.
 	- **Save path**: folder where images will be saved (Browse button available).
